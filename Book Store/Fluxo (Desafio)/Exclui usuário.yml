@@ -1,17 +1,14 @@
 info:
-  name: Devolve livros
+  name: Exclui usuário
   type: http
-  seq: 4
+  seq: 8
 
 http:
   method: DELETE
-  url: "{{baseURL}}/BookStore/v1/Books/{{process.env.USER}}"
-  body:
-    type: json
-    data: ""
+  url: "{{baseURL}}/Account/v1/User/{{userId}}"
   auth:
     type: bearer
-    token: "{{token}}"
+    token: "{{authToken}}"
 
 settings:
   encodeUrl: true

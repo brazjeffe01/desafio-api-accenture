@@ -1,9 +1,0 @@
-info:
-  name: Usuários
-  type: folder
-  seq: 1
-
-request:
-  auth:
-    type: bearer
-    token: "{{process.env.TOKEN}}"

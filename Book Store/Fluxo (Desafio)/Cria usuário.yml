@@ -10,9 +10,17 @@ http:
     type: json
     data: |-
       {
-        "userName": "Novo Teste Usuário",
+        "userName": "{{process.env.USERNAME}}",
         "password": "{{process.env.PASSWORD}}"
       }
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        if (res.status == 201) {
+          bru.setVar("userId", res.body.userID)
+        }
 
 settings:
   encodeUrl: true

@@ -1,7 +1,7 @@
 info:
-  name: Aluga livro
+  name: Aluga livros
   type: http
-  seq: 2
+  seq: 5
 
 http:
   method: POST
@@ -10,19 +10,19 @@ http:
     type: json
     data: |-
       {
-        "userId": "{{process.env.USER}}",
+        "userId": "{{userId}}",
         "collectionOfIsbns": [
           {
-            "isbn": "9781593275846"
+            "isbn": "{{books[0]}}"
           },
           {
-            "isbn": "9781491950296"
+            "isbn": "{{books[1]}}"
           }
         ]
       }
   auth:
     type: bearer
-    token: "{{process.env.TOKEN}}"
+    token: "{{authToken}}"
 
 settings:
   encodeUrl: true

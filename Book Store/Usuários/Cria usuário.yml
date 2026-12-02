@@ -1,0 +1,22 @@
+info:
+  name: Cria usuário
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{baseURL}}/Account/v1/User"
+  body:
+    type: json
+    data: |-
+      {
+        "userName": "Novo Teste Usuário",
+        "password": "{{process.env.PASSWORD}}"
+      }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

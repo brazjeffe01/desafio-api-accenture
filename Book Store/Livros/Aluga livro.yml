@@ -1,0 +1,32 @@
+info:
+  name: Aluga livro
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{baseURL}}/BookStore/v1/Books"
+  body:
+    type: json
+    data: |-
+      {
+        "userId": "{{process.env.USER}}",
+        "collectionOfIsbns": [
+          {
+            "isbn": "9781593275846"
+          },
+          {
+            "isbn": "9781491950296"
+          }
+        ]
+      }
+  auth:
+    type: bearer
+    token: "{{process.env.TOKEN}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

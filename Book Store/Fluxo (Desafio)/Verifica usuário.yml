@@ -5,7 +5,7 @@ info:
 
 http:
   method: POST
-  url: "{{baseURL}}/Account/v1/Authorized"
+  url: "{{process.env.URL}}/Account/v1/Authorized"
   body:
     type: json
     data: |-

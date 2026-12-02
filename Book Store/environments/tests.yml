@@ -1,5 +1,1 @@
 name: tests
-variables:
-  - name: baseURL
-    value: https://demoqa.com
-    description: URL Base

@@ -5,7 +5,7 @@ info:
 
 http:
   method: DELETE
-  url: "{{baseURL}}/Account/v1/User/{{userId}}"
+  url: "{{process.env.URL}}/Account/v1/User/{{userId}}"
   auth:
     type: bearer
     token: "{{authToken}}"

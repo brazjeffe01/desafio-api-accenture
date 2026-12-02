@@ -1,0 +1,24 @@
+{
+  "name": "api",
+  "version": "1.0.0",
+  "description": "Desafio realizado como parte do processo seletivo para a Accenture, focando em testes de API.",
+  "main": "index.js",
+  "scripts": {
+    "test:api": "cd 'Book Store' && bru run"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brazjeffe01/desafio-api-accenture.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/brazjeffe01/desafio-api-accenture/issues"
+  },
+  "homepage": "https://github.com/brazjeffe01/desafio-api-accenture#readme",
+  "devDependencies": {
+    "@usebruno/cli": "^4.4.0"
+  }
+}

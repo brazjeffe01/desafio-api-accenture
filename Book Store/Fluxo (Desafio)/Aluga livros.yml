@@ -5,7 +5,7 @@ info:
 
 http:
   method: POST
-  url: "{{baseURL}}/BookStore/v1/Books"
+  url: "{{process.env.URL}}/BookStore/v1/Books"
   body:
     type: json
     data: |-

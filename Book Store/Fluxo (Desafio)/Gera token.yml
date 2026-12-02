@@ -5,7 +5,7 @@ info:
 
 http:
   method: POST
-  url: "{{baseURL}}/Account/v1/GenerateToken"
+  url: "{{process.env.URL}}/Account/v1/GenerateToken"
   body:
     type: json
     data: |-

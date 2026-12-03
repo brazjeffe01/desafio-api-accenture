@@ -24,6 +24,26 @@ http:
     type: bearer
     token: "{{authToken}}"
 
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test('Status code deve ser 201', () => {
+          expect(res.status).to.equal(201)
+        })
+
+        test('Response deve conter o campo: {books}', () => {
+          expect(res.body.books).to.exist
+        })
+
+        test('Corpo da response não pode estar vazio', () => {
+          expect(res.body).to.not.be.empty
+        })
+
+        test('Response deve conter os campos com o formato correto', () => {
+          expect(res.body.books).to.be.an('array')
+        })
+
 settings:
   encodeUrl: true
   timeout: 0

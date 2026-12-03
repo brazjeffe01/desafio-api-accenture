@@ -25,6 +25,19 @@ runtime:
           expect(res.status).to.equal(200)
         })
 
+        test('Response deve conter valor correto', () => {
+          expect(res.body).to.equal(true)
+        })
+
+        test('Corpo da response não pode estar vazio', () => {
+          expect(res.body).to.not.be.null
+        })
+
+        test('Response não deve conter informações sensíveis', () => {
+          expect(res.body.password).to.not.exist
+          expect(res.body.userID).to.not.exist
+        })
+
 settings:
   encodeUrl: true
   timeout: 0

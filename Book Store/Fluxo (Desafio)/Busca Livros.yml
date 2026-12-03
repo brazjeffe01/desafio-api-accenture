@@ -11,6 +11,23 @@ runtime:
   scripts:
     - type: after-response
       code: bru.setVar("books", res.body.books.map(book => book.isbn))
+    - type: tests
+      code: |-
+        test('Status code deve ser 200', () => {
+          expect(res.status).to.equal(200)
+        })
+
+        test('Response deve conter o campo: {books}', () => {
+          expect(res.body.books).to.exist
+        })
+
+        test('Corpo da response não pode estar vazio', () => {
+          expect(res.body).to.not.be.empty
+        })
+
+        test('Response deve conter os campos com o formato correto', () => {
+          expect(res.body.books).to.be.an('array')
+        })
 
 settings:
   encodeUrl: true

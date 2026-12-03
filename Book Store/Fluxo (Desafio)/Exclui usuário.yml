@@ -10,6 +10,18 @@ http:
     type: bearer
     token: "{{authToken}}"
 
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test('Status code deve ser 204', () => {
+          expect(res.status).to.equal(204)
+        })
+
+        test('Corpo da response deve estar vazio', () => {
+          expect(res.body).to.be.empty
+        })
+
 settings:
   encodeUrl: true
   timeout: 0

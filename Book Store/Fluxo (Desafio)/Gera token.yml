@@ -18,6 +18,42 @@ runtime:
   scripts:
     - type: after-response
       code: bru.setVar("authToken", res.body.token);
+    - type: tests
+      code: |-
+        test('Status code deve ser 200', () => {
+          expect(res.status).to.equal(200)
+        })
+
+        test('Response deve conter campos: {token}, {expires}, {status} e {results}', () => {
+          expect(res.body.token).to.exist
+          expect(res.body.expires).to.exist
+          expect(res.body.status).to.exist
+          expect(res.body.result).to.exist
+        })
+
+        test('Campos presentes na response não devem estar vazios', () => {
+          expect(res.body.token).to.not.be.empty
+          expect(res.body.expires).to.not.be.empty
+          expect(res.body.status).to.not.be.empty
+          expect(res.body.result).to.not.be.empty
+        })
+
+        test('Response deve conter os campos com o formato correto', () => {
+          expect(res.body.token).to.be.a('string')
+          expect(res.body.expires).to.be.a('string')
+          expect(res.body.status).to.be.an('string')
+          expect(res.body.result).to.be.a('string')
+        })
+
+        test('Campos presentes na response devem conter os valores corretos', () => {
+          expect(res.body.status).to.equal('Success')
+          expect(res.body.result).to.equal('User authorized successfully.')
+        })
+
+        test('Response não deve conter informações sensíveis', () => {
+          expect(res.body.password).to.not.exist
+          expect(res.body.userID).to.not.exist
+        })
 
 settings:
   encodeUrl: true

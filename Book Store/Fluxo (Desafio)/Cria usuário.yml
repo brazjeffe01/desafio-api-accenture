@@ -21,6 +21,33 @@ runtime:
         if (res.status == 201) {
           bru.setVar("userId", res.body.userID)
         }
+    - type: tests
+      code: |-
+        test('Status code deve ser 201', () => {
+          expect(res.status).to.equal(201)
+        })
+
+        test('Response deve conter campos: {userId}, {username} e {books}', () => {
+          expect(res.body.userID).to.exist
+          expect(res.body.username).to.exist
+          expect(res.body.books).to.exist
+        })
+
+        test('Campos presentes na response não devem estar vazios', () => {
+          expect(res.body.userID).to.not.be.empty
+          expect(res.body.userID).to.not.be.empty
+          expect(res.body.userID).to.not.be.empty
+        })
+
+        test('Response deve conter os campos com o formato correto', () => {
+          expect(res.body.userID).to.be.a('string')
+          expect(res.body.username).to.be.a('string')
+          expect(res.body.books).to.be.an('array')
+        })
+
+        test('Response não deve conter informação de senha', () => {
+          expect(res.body.password).to.not.exist
+        })
 
 settings:
   encodeUrl: true

@@ -10,6 +10,36 @@ http:
     type: bearer
     token: "{{authToken}}"
 
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test('Status code deve ser 200', () => {
+          expect(res.status).to.equal(200)
+        })
+
+        test('Response deve conter campos: {userId}, {username} e {books}', () => {
+          expect(res.body.userId).to.exist
+          expect(res.body.username).to.exist
+          expect(res.body.books).to.exist
+        })
+
+        test('Campos presentes na response não devem estar vazios', () => {
+          expect(res.body.userId).to.not.be.empty
+          expect(res.body.username).to.not.be.empty
+          expect(res.body.books).to.not.be.empty
+        })
+
+        test('Response deve conter os campos com o formato correto', () => {
+          expect(res.body.userId).to.be.a('string')
+          expect(res.body.username).to.be.a('string')
+          expect(res.body.books).to.be.an('array')
+        })
+
+        test('Response não deve conter informação de senha', () => {
+          expect(res.body.password).to.not.exist
+        })
+
 settings:
   encodeUrl: true
   timeout: 0

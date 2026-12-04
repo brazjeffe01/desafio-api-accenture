@@ -4,7 +4,9 @@
   "description": "Desafio realizado como parte do processo seletivo para a Accenture, focando em testes de API.",
   "main": "index.js",
   "scripts": {
-    "test:api": "cd 'Book Store' && bru run"
+    "test": "npm run test:api",
+    "test:api": "cd \"Book Store\" && bru run",
+    "test:api:report": "cd \"Book Store\" && bru run --reporter-html report.html"
   },
   "repository": {
     "type": "git",

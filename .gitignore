@@ -1,2 +1,13 @@
-.env
+# Dependências
+node_modules/
 package-lock.json
+
+# Variáveis de ambiente
+.env
+.env.local
+
+# Logs
+*.log
+
+# Relatórios
+Book Store/results.html

@@ -111,7 +111,7 @@ cd desafio-api-accenture
 ### 6.3. Instalar as dependências
 
 ```bash
-npm install
+npm ci
 ```
 
 ### 6.4. Configurar as variáveis de ambiente
